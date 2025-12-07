@@ -4,7 +4,7 @@ import {
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
     onAuthStateChanged,
-    signOut // Tambah ini
+    signOut
 } from "firebase/auth";
 import {
     getFirestore,
@@ -15,12 +15,13 @@ import {
     orderBy,
     onSnapshot,
     CollectionReference,
-    DocumentData
+    DocumentData,
+    doc,
+    setDoc,
+    getDoc
 } from "firebase/firestore";
-// Tambah Import Storage
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
-// PASTE CONFIG KAMU YANG LAMA DI SINI (JANGAN DIHAPUS)
 const firebaseConfig = {
     apiKey: "AIzaSyDZIrgLPw9pxL59LYEQ68f0yS8-ppVG1Po",
     authDomain: "chatapp-bb18e.firebaseapp.com",
@@ -33,24 +34,28 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app); // Inisialisasi Storage
+const storage = getStorage(app);
+
 const messagesCollection = collection(db, "messages") as CollectionReference<DocumentData>;
 
 export {
     auth,
     db,
-    storage, // Export storage
+    storage,
     messagesCollection,
     addDoc,
     serverTimestamp,
     query,
     orderBy,
     onSnapshot,
-    signInWithEmailAndPassword, // Ganti login anonim jadi ini
-    createUserWithEmailAndPassword, // Tambah register
-    signOut, // Tambah logout
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signOut,
     onAuthStateChanged,
-    ref, // Export fungsi storage
+    ref,
     uploadBytes,
-    getDownloadURL
+    getDownloadURL,
+    doc,
+    setDoc,
+    getDoc
 };
