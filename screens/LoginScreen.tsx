@@ -1,17 +1,24 @@
 import React, { useState } from "react";
+// Komponen UI dari React Native
 import { View, Text, TextInput, StyleSheet, Alert, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
+
+// Firebase Auth dan Firestore
 import { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword, db } from "../firebase";
 import { doc, setDoc } from "firebase/firestore";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
 export default function LoginScreen({ navigation }: Props) {
+    // State untuk input form
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [name, setName] = useState("");
+    // login atau register
     const [isRegister, setIsRegister] = useState(false);
+    // Untuk menampilkan proses loading
     const [loading, setLoading] = useState(false);
 
     const handleAuth = async () => {

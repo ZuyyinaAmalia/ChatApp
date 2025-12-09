@@ -9,7 +9,7 @@ import { User } from "firebase/auth";
 
 export type RootStackParamList = {
   Login: undefined;
-  Chat: { email: string }; // Kita ganti 'name' jadi 'email' biar unik
+  Chat: { email: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -19,7 +19,7 @@ export default function App() {
   const [initializing, setInitializing] = useState(true);
 
   useEffect(() => {
-    // Cek apakah user pernah login sebelumnya (AUTO LOGIN)
+    // Cek apakah user pernah login sebelumnya 
     const unsub = onAuthStateChanged(auth, (u) => {
       setUser(u);
       if (initializing) setInitializing(false);
@@ -40,7 +40,7 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator>
         {user ? (
-          // Jika user SUDAH login, langsung ke Chat (Auto Login bekerja di sini)
+          // Jika user SUDAH login, langsung ke Chat 
           <Stack.Screen
             name="Chat"
             component={ChatScreen}

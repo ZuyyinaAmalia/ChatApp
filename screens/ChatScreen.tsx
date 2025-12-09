@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
+// Import komponen UI dasar dari React Native
 import { View, Text, TextInput, FlatList, StyleSheet, Image, TouchableOpacity, Alert, ActivityIndicator } from "react-native";
+// Import fungsi Firebase untuk kirim pesan, baca realtime, auth, dll.
 import {
     addDoc,
     serverTimestamp,
@@ -11,9 +13,13 @@ import {
     signOut,
     db,
 } from "../firebase";
+// Akses dokumen user dari Firestore
 import { doc, getDoc } from "firebase/firestore";
+// Penyimpanan lokal
 import AsyncStorage from '@react-native-async-storage/async-storage';
+// Library untuk memilih gambar dari galeri
 import ImagePicker from "react-native-image-crop-picker";
+// navigasi
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
 
@@ -29,7 +35,9 @@ type MessageType = {
 type Props = NativeStackScreenProps<RootStackParamList, "Chat">;
 
 export default function ChatScreen({ route }: Props) {
+    // Ambil email user
     const userEmail = auth.currentUser?.email || route.params?.email || "Anonymous";
+    // State untuk pesan, daftar pesan, status upload, dan nama user
     const [message, setMessage] = useState<string>("");
     const [messages, setMessages] = useState<MessageType[]>([]);
     const [uploading, setUploading] = useState(false);
@@ -128,14 +136,14 @@ export default function ChatScreen({ route }: Props) {
             setUploading(false);
         }
     };
-
+    // Logout user
     const handleLogout = () => {
         Alert.alert("Logout", "Keluar dari akun?", [
             { text: "Batal", style: "cancel" },
             { text: "Ya", onPress: () => signOut(auth) }
         ]);
     };
-
+    // Render tiap pesan dalam list
     const renderItem = ({ item }: { item: MessageType }) => {
         const isMyMessage = item.user === userEmail;
         return (
@@ -165,6 +173,7 @@ export default function ChatScreen({ route }: Props) {
 
     return (
         <View style={styles.container}>
+            {/* Header chat + tombol logout */}
             <View style={styles.header}>
                 <View>
                     <Text style={styles.headerTitle}>Chat Room</Text>
@@ -175,6 +184,7 @@ export default function ChatScreen({ route }: Props) {
                 </TouchableOpacity>
             </View>
 
+            {/* Daftar Pesan */}
             <FlatList
                 data={messages}
                 keyExtractor={(item) => item.id}
@@ -182,6 +192,7 @@ export default function ChatScreen({ route }: Props) {
                 contentContainerStyle={styles.messageList}
             />
 
+            {/* Input pesan + tombol upload + send */}
             <View style={styles.inputContainer}>
                 <TouchableOpacity onPress={selectImage} style={styles.imageBtn} disabled={uploading}>
                     {uploading ? (
